@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: exam-system
+  datasource:
+    url: jdbc:sqlite:${EXAM_DB_PATH:./data/exam.db}?busy_timeout=10000&journal_mode=WAL
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 1
+      connection-timeout: 15000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.community.dialect.SQLiteDialect
+        format_sql: false
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+
+exam:
+  jwt:
+    secret: ${EXAM_JWT_SECRET:Y2hhbmdlLXRoaXMtc2VjcmV0LWJlZm9yZS1wcm9kdWN0aW9uLTIwMjY=}
+    expiration-minutes: 120
+  duration-minutes: 45
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN

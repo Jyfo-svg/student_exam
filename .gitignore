@@ -1,0 +1,20 @@
+# Frontend
+exam-system-frontend/node_modules/
+exam-system-frontend/dist/
+
+# Backend
+exam-system-backend/target/
+exam-system-backend/src/main/resources/static/
+exam-system-backend/data/*
+!exam-system-backend/data/.gitkeep
+
+# Runtime
+*.log
+.idea/
+.vscode/
+*.iml
+.npm-cache/
+
+# OS
+Thumbs.db
+.DS_Store
