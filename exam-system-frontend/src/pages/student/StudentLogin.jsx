@@ -14,6 +14,7 @@ import { message } from '../../utils/feedback'
 
 export default function StudentLogin() {
   const [loading, setLoading] = useState(false)
+  const [form] = Form.useForm()
   const navigate = useNavigate()
   const token = useAuthStore((state) => state.token)
   const role = useAuthStore((state) => state.role)
@@ -87,7 +88,7 @@ export default function StudentLogin() {
             </div>
           </div>
           <p className="form-intro">请输入学号与密码进入考试中心。</p>
-          <Form layout="vertical" size="large" onFinish={onFinish} requiredMark={false}>
+          <Form form={form} layout="vertical" size="large" onFinish={onFinish} requiredMark={false}>
             <Form.Item
               label="学号"
               name="studentNo"
@@ -112,8 +113,13 @@ export default function StudentLogin() {
               登录考试中心 <ArrowRightOutlined />
             </Button>
           </Form>
-          <div className="demo-account">
-            <span>演示账号</span>
+          <div
+            className="demo-account"
+            style={{ cursor: 'pointer' }}
+            title="点击自动填入演示账号"
+            onClick={() => form.setFieldsValue({ studentNo: '20260001', password: 'Student@123' })}
+          >
+            <span>演示账号（点击填入）</span>
             <code>20260001</code>
             <span>/</span>
             <code>Student@123</code>

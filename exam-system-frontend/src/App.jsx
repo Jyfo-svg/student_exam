@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { useAuthStore } from './store/auth'
 
 const LandingPage = lazy(() => import('./pages/LandingPage'))
@@ -64,7 +64,7 @@ function GlobalSessionListener() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <GlobalSessionListener />
       <Suspense fallback={<RouteLoader />}>
         <Routes>
@@ -114,6 +114,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
-    </BrowserRouter>
+    </HashRouter>
   )
 }

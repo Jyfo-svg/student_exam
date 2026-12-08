@@ -14,6 +14,7 @@ import { message } from '../../utils/feedback'
 
 export default function AdminLogin() {
   const [loading, setLoading] = useState(false)
+  const [form] = Form.useForm()
   const navigate = useNavigate()
   const token = useAuthStore((state) => state.token)
   const role = useAuthStore((state) => state.role)
@@ -77,7 +78,7 @@ export default function AdminLogin() {
             <h2>管理员登录</h2>
             <p>使用分配给你的后台账号登录。</p>
           </div>
-          <Form layout="vertical" size="large" onFinish={onFinish} requiredMark={false}>
+          <Form form={form} layout="vertical" size="large" onFinish={onFinish} requiredMark={false}>
             <Form.Item
               label="用户名"
               name="username"
@@ -97,9 +98,19 @@ export default function AdminLogin() {
             </Button>
           </Form>
           <div className="admin-demo-accounts">
-            <p>演示账号</p>
-            <div><span>超级管理员</span><code>admin / Admin@123</code></div>
-            <div><span>普通管理员</span><code>teacher / Teacher@123</code></div>
+            <p>演示账号（点击自动填入）</p>
+            <div
+              style={{ cursor: 'pointer' }}
+              onClick={() => form.setFieldsValue({ username: 'admin', password: 'Admin@123' })}
+            >
+              <span>超级管理员</span><code>admin / Admin@123</code>
+            </div>
+            <div
+              style={{ cursor: 'pointer' }}
+              onClick={() => form.setFieldsValue({ username: 'teacher', password: 'Teacher@123' })}
+            >
+              <span>普通管理员</span><code>teacher / Teacher@123</code>
+            </div>
           </div>
           <div className="auth-switch">
             学生考生？

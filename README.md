@@ -1,6 +1,18 @@
 # 大学生计算机基础网上考试系统
 
-本项目依据桌面上的《需求规格说明书》和《实施方案与开发流程》构建，包含考生考试端与后台管理端。
+[![GitHub Pages 在线体验](https://img.shields.io/badge/GitHub%20Pages-在线体验入口-0e7490?style=for-the-badge&logo=github)](https://jyfo-svg.github.io/student_exam/)
+
+本项目依据《需求规格说明书》和《实施方案与开发流程》构建，包含**考生考试端**与**后台管理端**。
+
+## 🌐 在线预览（GitHub Pages）
+
+无需安装本地环境，点击下方链接即可直接在浏览器中体验完整系统功能：
+
+- **👉 系统首页（直接跳转访问）**：[https://jyfo-svg.github.io/student_exam/](https://jyfo-svg.github.io/student_exam/)
+- **🧑‍🎓 考生考试端入口**：[https://jyfo-svg.github.io/student_exam/#/student/login](https://jyfo-svg.github.io/student_exam/#/student/login)（演示账号：`20260001` / `Student@123`）
+- **🛠️ 后台管理端入口**：[https://jyfo-svg.github.io/student_exam/#/admin/login](https://jyfo-svg.github.io/student_exam/#/admin/login)（超级管理员：`admin` / `Admin@123`；普通管理员：`teacher` / `Teacher@123`）
+
+> 说明：GitHub Pages 在线版内置纯前端本地存储数据引擎（`localStorage`），完整支持 20 题随机组卷与选项打乱、45 分钟倒计时答题、自动判分、成绩统计导出及后台全模块管理；本地配合 Spring Boot 后端启动时则自动切换为真实服务端 API。
 
 ## 主要功能
 
