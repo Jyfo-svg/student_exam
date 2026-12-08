@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{$t as t,N as n,Xn as r,en as i}from"./index-Hp4vmwTU.js";var a=e(r()),o=(e,r,o)=>{let{variant:s,[e]:c}=a.useContext(t),l=a.useContext(n),u=c?.variant,d;d=r===void 0?o===!1?`borderless`:l??u??s??`outlined`:r;let f=i.includes(d);return[d,f]};export{o as t};
